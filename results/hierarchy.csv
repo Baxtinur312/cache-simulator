@@ -1,0 +1,9 @@
+workload,config,l1_miss_rate,l2_miss_rate,mem_write_bytes,amat
+sequential,L1_8KB_only,0.100000,1.000000,57344,11.000
+sequential,L1_8KB+L2_64KB,0.100000,0.266667,0,4.867
+matrix-row,L1_8KB_only,0.125000,1.000000,122880,13.500
+matrix-row,L1_8KB+L2_64KB,0.125000,0.516129,65536,8.952
+matrix-col,L1_8KB_only,1.000000,1.000000,208064,101.000
+matrix-col,L1_8KB+L2_64KB,1.000000,0.834428,194944,96.443
+working-set,L1_8KB_only,0.411520,1.000000,175936,42.152
+working-set,L1_8KB+L2_64KB,0.411520,0.239319,29248,15.787

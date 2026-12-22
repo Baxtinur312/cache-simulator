@@ -1,0 +1,25 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build with GCC (-Wall -Wextra -Werror -pedantic)
+        run: make CC=gcc clean all test
+
+      - name: Run AddressSanitizer + UndefinedBehaviorSanitizer
+        run: make CC=gcc sanitize
+
+      - name: Smoke test CLI & Valgrind trace replay
+        run: |
+          ./cache-sim --trace traces/sample.trace --size 1024 --block 64 --assoc 2 --3c
+          ./cache-sim --workload conflict-storm --size 8192 --block 64 --assoc 8 --3c
+          ./cache-sim --workload working-set --size 8192 --block 64 --assoc 4 --l2-size 65536 --l2-assoc 8

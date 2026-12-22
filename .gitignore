@@ -1,0 +1,7 @@
+cache-sim
+test_cache
+test_cache_san
+*.o
+*.dSYM/
+__pycache__/
+.DS_Store

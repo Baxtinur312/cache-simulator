@@ -1,0 +1,9 @@
+# Sample Valgrind Lackey-style memory access trace
+I 00400500,3
+ L 7ff000100,8
+ L 7ff000108,8
+ S 7ff000110,8
+ M 7ff000118,8
+ L 7ff000200,8
+ S 7ff000208,8
+ L 7ff000100,8
